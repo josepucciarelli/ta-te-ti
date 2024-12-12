@@ -1,0 +1,29 @@
+@use "./../../../../public/colors.scss";
+
+$tamaño-d-pad: 50px;
+
+#d-pad-container{
+  $tamaño-d-pad: 100px;
+  $padding: 4px;
+  position: relative;
+  border: 1.5px solid colors.$accent-1-contrast;
+  width: $tamaño-d-pad;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: $padding;
+  >div{
+    $ancho-cruz: 20px;
+    position: absolute;
+    width: $ancho-cruz;
+    background-color: colors.$primary;
+    height: $tamaño-d-pad;
+    left: calc($tamaño-d-pad / 2) - ($ancho-cruz / 2) + $padding;
+    &:last-child{
+      rotate: 90deg;
+    }
+  }
+}
+
+#container{
+
+}
