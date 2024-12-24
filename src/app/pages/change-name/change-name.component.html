@@ -1,0 +1,7 @@
+<form (ngSubmit)="changeNameAndBack(name.value)" #form="ngForm">
+  <label for="name">TYPE YOUR NAME</label>
+  <input type="text" id="name" name="name" 
+    #name required ngModel maxlength="20">
+  <button [disabled]="form.invalid">Change Name</button>
+</form>
+<a [routerLink]="['/']">Back</a>
