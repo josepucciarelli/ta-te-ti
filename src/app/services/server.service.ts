@@ -12,8 +12,6 @@ export class ServerService {
     this.server.on("connect", ()=> {
       console.log("connected");
     });
-    this.server.onAny(event => console.log("onAny", event));
     this.server.connect();
-    this.server.emit("mensaje custom");
   }
 }
