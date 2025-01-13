@@ -16,6 +16,17 @@ export const routes: Routes = [
     canActivate: [needsNameGuard]
   },
   {
+    path: "jugar/:id",
+    component: JugarComponent,
+    canActivate: [needsNameGuard]
+  },
+  {
+    path: "private-play",
+    component: JugarComponent,
+    canActivate: [needsNameGuard],
+    data: {isPrivate: true}
+  },
+  {
     path: "change-name",
     component: ChangeNameComponent,
   }

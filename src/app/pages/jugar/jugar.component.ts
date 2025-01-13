@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ServerService } from '../../services/server.service';
 import { CreatePartyArgs } from '../../interfaces/CreateParty';
@@ -11,18 +11,20 @@ import { UsuarioService } from '../../services/usuario.service';
   styleUrl: './jugar.component.scss',
   standalone: true
 })
-export class JugarComponent {
+export class JugarComponent implements OnInit {
   serverService = inject(ServerService);
   userService = inject(UsuarioService);
+  isPrivate = input();
+  id = input<string>();
 
-
-  constructor(){
-    const args:CreatePartyArgs = {
-      public: true,
-      playerName: this.userService.name()
+  ngOnInit(): void {
+    if(!this.isPrivate() && !this.id()){
+      this.serverService.createParty();
+    } else if(this.id()) {
+      console.log("xdxdxdxd",this.id())
+      this.serverService.joinParty(parseInt(this.id()!));
+    } else {
+      this.serverService.createParty(true);
     }
-    this.serverService.server.emitWithAck("CreateParty", args).then(res =>{
-      console.log("Create Party",res);
-    })
   }
 }
