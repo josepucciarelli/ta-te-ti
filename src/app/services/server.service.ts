@@ -1,10 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import { io } from 'socket.io-client';
 import { UsuarioService } from './usuario.service';
-import { CreatePartyArgs } from '../interfaces/CreateParty';
-import { joinPartyCreatePartyArgs } from '../interfaces/joinParty';
+import { CrearSalaArgs } from '../interfaces/crearSala';
+import { UnirseASalaCrearSalaArgs } from '../interfaces/unirseASala';
+import { SalaBackend } from '../interfaces/sala';
+import { SalaService } from './sala.service';
 import { Subject } from 'rxjs';
-import { BackendParty } from '../interfaces/party';
 
 @Injectable({
   providedIn: 'root'
@@ -12,18 +13,17 @@ import { BackendParty } from '../interfaces/party';
 export class ServerService {
 
   server = io("localhost:3000",{autoConnect:false});
-  userService = inject(UsuarioService);
+  usuarioService = inject(UsuarioService);
 
-  partyUpdate$ = new Subject<BackendParty>();
+  actualizacionDeSala$ = new Subject<SalaBackend>();
 
-  constructor() { 
+  constructor() {
     this.server.on("connect", ()=> {
-      console.log("connected");
+      console.log("Conectado al back")
     });
-    this.server.on("party",(args)=> {
-      this.partyUpdate$.next(args)
+    this.server.on("sala",(args)=> {
+      this.actualizacionDeSala$.next(args)
     })
     this.server.connect();
-  }
-
+   }
 }

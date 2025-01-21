@@ -1,33 +1,33 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { JugarComponent } from './pages/jugar/jugar.component';
-import { ChangeNameComponent } from './pages/change-name/change-name.component';
-import { needsNameGuard } from './guards/needs-name.guard';
+import { CambiarNombreComponent } from './pages/cambiar-nombre/cambiar-nombre.component';
+import { necesitaNombreGuard } from './guards/necesita-nombre.guard';
 
 export const routes: Routes = [
   {
     path: "",
     component: HomeComponent,
-    canActivate: [needsNameGuard]
+    canActivate: [necesitaNombreGuard]
   },
   {
     path: "jugar",
     component: JugarComponent,
-    canActivate: [needsNameGuard]
+    canActivate: [necesitaNombreGuard],
   },
   {
     path: "jugar/:id",
     component: JugarComponent,
-    canActivate: [needsNameGuard]
+    canActivate: [necesitaNombreGuard],
   },
   {
-    path: "private-play",
+    path: "jugar-privada",
     component: JugarComponent,
-    canActivate: [needsNameGuard],
-    data: {isPrivate: true}
+    canActivate: [necesitaNombreGuard],
+    data: {esPrivada:true}
   },
   {
-    path: "change-name",
-    component: ChangeNameComponent,
+    path: "cambiar-nombre",
+    component: CambiarNombreComponent
   }
 ];

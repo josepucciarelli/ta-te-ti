@@ -1,33 +1,36 @@
 import { Component, inject, input, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ServerService } from '../../services/server.service';
+import { CrearSalaArgs } from '../../interfaces/crearSala';
 import { UsuarioService } from '../../services/usuario.service';
-import { TabsComponent } from '../../components/tabs/tabs.component';
-import { PartyDetailsComponent } from '../../components/party-details/party-details.component';
-import { PartyService } from '../../services/party.service';
+import { TableroComponent } from '../../components/tablero/tablero.component';
+import { DetallePartidaComponent } from '../../components/detalle-partida/detalle-partida.component';
+import { SalaService } from '../../services/sala.service';
 
 @Component({
   selector: 'app-jugar',
-  imports: [RouterModule, TabsComponent, PartyDetailsComponent],
+  standalone: true,
+  imports: [RouterModule,TableroComponent,DetallePartidaComponent],
   templateUrl: './jugar.component.html',
-  styleUrl: './jugar.component.scss',
-  standalone: true
+  styleUrl: './jugar.component.scss'
 })
 export class JugarComponent implements OnInit {
+
   serverService = inject(ServerService);
-  userService = inject(UsuarioService);
-  partyService = inject(PartyService)
-  isPrivate = input();
+  usuarioService = inject(UsuarioService);
+  salaService = inject(SalaService)
+  esPrivada = input();
   id = input<string>();
 
   ngOnInit(): void {
-    if(!this.isPrivate() && !this.id()){
-      this.partyService.createParty();
+    if(!this.esPrivada() && !this.id()){
+      this.salaService.crearSala();
     } else if(this.id()) {
-      console.log("trying to join party",this.id())
-      this.partyService.joinParty(parseInt(this.id()!));
+      console.log("Intentando unirse a la sala",this.id())
+      this.salaService.unirseASala(parseInt(this.id()!));
     } else {
-      this.partyService.createParty(true);
+      this.salaService.crearSala(true);
     }
   }
+
 }

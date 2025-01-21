@@ -11,16 +11,16 @@ import { ServerService } from '../../services/server.service';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  usuarioService = inject(UsuarioService)
+  usuarioService = inject(UsuarioService);
   serverService = inject(ServerService)
   router = inject(Router)
 
-  /** pregunta al servidor si hay una sala disponible */
-  searchPublicParty(){
-    this.serverService.server.emitWithAck("findParty").then(res => {
+  /** Pregunta al servidor si hay una sála pública disponible */
+  buscarSalaPublica(){
+    this.serverService.server.emitWithAck("encontrarSala").then(res => {
       console.log(res)
       if(res === null) return this.router.navigate(["/jugar"]);
-      return this.router.navigate(["/jugar", res]);
-      })
+      return this.router.navigate(["/jugar",res]);
+    })
   }
 }

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "ta-te-ti": {
+    "ta-te-ti-online-en-vivo": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/ta-te-ti",
+            "outputPath": "dist/ta-te-ti-online-en-vivo",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -46,8 +46,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "2kB",
+                  "maximumError": "4kB"
                 }
               ],
               "outputHashing": "all"
@@ -64,10 +64,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ta-te-ti:build:production"
+              "buildTarget": "ta-te-ti-online-en-vivo:build:production"
             },
             "development": {
-              "buildTarget": "ta-te-ti:build:development"
+              "buildTarget": "ta-te-ti-online-en-vivo:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -100,6 +100,6 @@
     }
   },
   "cli": {
-    "analytics": "435166ff-1db4-4a97-8d5c-d98ea5bf142a"
+    "analytics": "24488f4a-7eb7-40c2-b011-b66deb291fd7"
   }
 }

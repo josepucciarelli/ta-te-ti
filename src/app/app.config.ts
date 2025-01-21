@@ -5,7 +5,6 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideExperimentalZonelessChangeDetection(), provideRouter(routes),
-    provideRouter(routes, withComponentInputBinding())
-  ]
+    provideExperimentalZonelessChangeDetection(),
+    provideRouter(routes,withComponentInputBinding())]
 };

@@ -1,16 +1,16 @@
-import { effect, Injectable, signal } from '@angular/core';
+import { Injectable, effect, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService {
 
-  constructor() { 
-    const nameLocalStorage = localStorage.getItem("name");
-    if(nameLocalStorage) this.name.set(nameLocalStorage);
-  }
+  constructor() {
+    const nombreLocalStorage = localStorage.getItem("nombre");
+    if(nombreLocalStorage) this.nombre.set(nombreLocalStorage);
+   }
 
-  name = signal<string>("");
+  nombre = signal<string>("");
 
-  saveNameInLocalStorage = effect(() => localStorage.setItem("name", this.name()));
+  guardarNombreEnLocalStorage = effect(()=> localStorage.setItem("nombre",this.nombre()));
 }

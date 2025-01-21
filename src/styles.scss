@@ -1,16 +1,16 @@
 @use "../public/colors.scss";
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 * {
-  font-family: "Roboto Mono", monospace;
+  font-family: "JetBrains Mono", monospace;
   color: colors.$primary;
 }
 
-a{
-  text-decoration: none;
+h1, h2, h3, h4, h5, h6{
+  margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6{
+a{
   text-decoration: none;
 }
 

@@ -1,7 +1,4 @@
 @use "./../../../../public/colors.scss";
-
-$tamaño-d-pad: 50px;
-
 #container{
   pointer-events: none;
   justify-content: space-between;
@@ -12,7 +9,7 @@ $tamaño-d-pad: 50px;
   $tamaño-d-pad: 100px;
   $padding: 4px;
   position: relative;
-  border: 1px solid colors.$accent-1-contrast;
+  border: 1.5px solid colors.$accent-1-contrast;
   width: $tamaño-d-pad;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -23,12 +20,13 @@ $tamaño-d-pad: 50px;
     width: $ancho-cruz;
     background-color: colors.$primary;
     height: $tamaño-d-pad;
-    left: calc($tamaño-d-pad / 2 - $ancho-cruz / 2) + $padding;
+    left: calc($tamaño-d-pad / 2 - $ancho-cruz / 2 + $padding);
     &:last-child{
       rotate: 90deg;
     }
   }
 }
+
 
 #x-o-container{
   translate: 0 40px;
@@ -69,7 +67,7 @@ $tamaño-d-pad: 50px;
   width: 80px;
   height: 10px;
   margin: 10px;
-  rotate: -30deg;
+  rotate: -35deg;
   border-radius: 2rem;
   border: 1.5px solid colors.$primary;
   display: flex;
@@ -82,9 +80,10 @@ $tamaño-d-pad: 50px;
 }
 
 #parlante-container{
-  width: 50px;
+  width: 80px;
   rotate: 45deg;
   margin-left: auto;
+  margin-top: auto;
   div{
     aspect-ratio: 9;
     margin: 8px;
