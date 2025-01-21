@@ -15,9 +15,7 @@ export class HomeComponent {
   serverService = inject(ServerService)
   router = inject(Router)
 
-  /**
-    pregunta al servidor si hay una sala disponible 
-  */
+  /** pregunta al servidor si hay una sala disponible */
   searchPublicParty(){
     this.serverService.server.emitWithAck("findParty").then(res => {
       console.log(res)

@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-change-name',
+  standalone: true,
   imports: [FormsModule, RouterModule],
   templateUrl: './change-name.component.html',
   styleUrl: './change-name.component.scss'

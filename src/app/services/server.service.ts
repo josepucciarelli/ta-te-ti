@@ -3,6 +3,8 @@ import { io } from 'socket.io-client';
 import { UsuarioService } from './usuario.service';
 import { CreatePartyArgs } from '../interfaces/CreateParty';
 import { joinPartyCreatePartyArgs } from '../interfaces/joinParty';
+import { Subject } from 'rxjs';
+import { BackendParty } from '../interfaces/party';
 
 @Injectable({
   providedIn: 'root'
@@ -10,33 +12,18 @@ import { joinPartyCreatePartyArgs } from '../interfaces/joinParty';
 export class ServerService {
 
   server = io("localhost:3000",{autoConnect:false});
-  userService = inject(UsuarioService)
+  userService = inject(UsuarioService);
+
+  partyUpdate$ = new Subject<BackendParty>();
 
   constructor() { 
     this.server.on("connect", ()=> {
       console.log("connected");
     });
-    this.server.on("party",(args)=> console.log(args))
+    this.server.on("party",(args)=> {
+      this.partyUpdate$.next(args)
+    })
     this.server.connect();
   }
 
-  createParty(isPrivate:boolean = false){
-    const args:CreatePartyArgs = {
-      public: !isPrivate,
-      playerName: this.userService.name()
-    }
-    this.server.emitWithAck("CreateParty", args).then(res =>{
-      console.log("Create Party",res);
-    })
-  }
-
-  joinParty(id: number){
-    const args:joinPartyCreatePartyArgs = {
-      id,
-      playerName: this.userService.name()
-    }
-      this.server.emitWithAck("joinParty", args).then(res =>{
-        console.log("Party joined",res);
-      })
-  }
 }
