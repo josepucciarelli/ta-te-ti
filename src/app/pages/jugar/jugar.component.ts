@@ -33,4 +33,7 @@ export class JugarComponent implements OnInit {
     }
   }
 
+  nuevaRonda(){
+    this.salaService.nuevaRonda();
+  }
 }

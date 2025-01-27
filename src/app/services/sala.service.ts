@@ -41,7 +41,7 @@ export class SalaService {
     this.tablero.set(salaBack.tablero);
    }
 
-   /** Crea una sala de juegos, pública o privada */
+   /** Crea una sala publica o privada */
    crearSala(esPrivada:boolean = false){
     const args:CrearSalaArgs = {
       publica: !esPrivada,
@@ -54,7 +54,7 @@ export class SalaService {
     })
    }
 
-   /** Une el cliente a una sala de juegos */
+   /** Envia a una sala de juego */
    unirseASala(id: number){
     const args:UnirseASalaCrearSalaArgs = {
       id,
@@ -67,7 +67,7 @@ export class SalaService {
       })
    }
 
-   /** Envia al server la petición de un jugador de hacer una jugada */
+   /** Envia al server la petición de un jugador para la jugada */
    jugar(posicion:POSICION_TABLERO){
     console.log("Emitiendo jugada")
     this.serverService.server.emit("jugar",{
@@ -76,4 +76,9 @@ export class SalaService {
       posicion
     })
    }
-}
+
+   /** envia al server la peticion de la siguiente ronda  */
+   nuevaRonda(){
+    this.serverService.server.emit("nuevaRonda",{salaId:this.id()});
+   }
+  }
