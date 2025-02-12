@@ -5,6 +5,7 @@ import { ServerService } from './server.service';
 import { CrearSalaArgs } from '../interfaces/crearSala';
 import { UnirseASalaCrearSalaArgs } from '../interfaces/unirseASala';
 import { UsuarioService } from './usuario.service';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +14,7 @@ export class SalaService {
 
   serverService = inject(ServerService);
   usuarioService = inject(UsuarioService);
+  router = inject(Router);
 
   constructor() {
     this.serverService.actualizacionDeSala$.subscribe((sala)=> {
@@ -31,14 +33,17 @@ export class SalaService {
    numeroDeJugador = signal<1|2|undefined>(undefined);
    id = signal<number|undefined>(undefined);
    tablero = signal<Tablero>(["","","","","","","","","",]);
+   publica = signal<boolean|undefined>(undefined);
 
    desestructurarSala(salaBack:SalaBackend){
     console.log("Desestructurando",salaBack)
+    if(!salaBack) this.router.navigate(["/"]);
     this.id.set(salaBack.id);
     this.estado.set(salaBack.estado);
     this.jugador1.set(salaBack.jugadores[0]);
     this.jugador2.set(salaBack.jugadores[1]);
     this.tablero.set(salaBack.tablero);
+    this.publica.set(salaBack.publica);
    }
 
    /** Crea una sala publica o privada */

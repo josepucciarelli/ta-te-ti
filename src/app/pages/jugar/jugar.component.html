@@ -1,5 +1,56 @@
 <app-detalle-partida/>
 <app-tablero/>
+<app-modal-fullscreen [show]="this.showModal()">
+  @switch (estadoAnterior()) {
+    @case ("ESPERANDO_COMPAÑERO") {
+      <h2 primary>Waiting Partner</h2>
+    }
+    @case ("VICTORIA_P1") {
+      <h2 primary>{{salaService.jugador1().nombre}} Win</h2>
+    }
+    @case ("VICTORIA_P2") {
+      <h2 primary>{{salaService.jugador2().nombre}} Win</h2>
+    }
+    @case ("VICTORIA_FINAL_P1") {
+      <h2 primary>{{salaService.jugador1().nombre}} Win all rounds</h2>
+    }
+    @case ("VICTORIA_FINAL_P2") {
+      <h2 primary>{{salaService.jugador2().nombre}} Win all rounds</h2>
+    }
+  }
+  @switch (estadoAnterior()) {
+    @case ("ESPERANDO_COMPAÑERO") {
+      <img secundary src="img/3-dots-scale-middle.svg">
+    }
+    @case ("VICTORIA_P1") {
+      <button secundary (click)="nuevaRonda()">Next Round</button>
+    }
+    @case ("VICTORIA_P2") {
+      <button secundary (click)="nuevaRonda()">Next Round</button>
+    }
+    @case ("VICTORIA_FINAL_P1") {
+      <button secundary (click)="nuevaRonda()">New Game</button>    
+    }
+    @case ("VICTORIA_FINAL_P2") {
+      <button secundary (click)="nuevaRonda()">New Game</button>
+    }
+  }
+  
+  @if(!salaService.publica() && this.estadoAnterior() === "ESPERANDO_COMPAÑERO"){
+    <div foot>
+      <p>Copiá el link para invitar a un amigo</p>
+      <button id="boton-copiar">
+        <img (click)="copyLink()" src="img/copy.svg" alt="Copiar link">
+      </button>
+      @if(copiedLink()){
+        <span>✓</span>
+      }
+    </div>
+  }
+
+</app-modal-fullscreen>
+
+
 
 @if (salaService.estado() === "VICTORIA_P1" || 
     salaService.estado() === "VICTORIA_P2" ||

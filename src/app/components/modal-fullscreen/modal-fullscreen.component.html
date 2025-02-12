@@ -1,0 +1,15 @@
+@if(show()){
+  <div id="fondo" @fadeInOut></div>
+  <div id="container" @animateChildren>
+    <div @inOutAnimation>
+      <ng-content select="[primary]"></ng-content>
+    </div>
+    <div @inOutAnimation2>
+      <ng-content select="[secundary]"></ng-content>
+    </div>
+    <div id="foot">
+      <ng-content select="[foot]"></ng-content>
+    </div>
+  </div>
+}
+
