@@ -19,6 +19,9 @@
     @case ("VICTORIA_FINAL_P2") {
       <h2 primary>{{salaService.jugador2().nombre}} Win all rounds</h2>
     }
+    @case ("ABANDONADO") {
+      <h2 primary>El otro jugador abandonó</h2>
+    }
   }
   @switch (estadoAnterior()) {
     @case ("ESPERANDO_COMPAÑERO") {
@@ -35,6 +38,9 @@
     }
     @case ("VICTORIA_FINAL_P2") {
       <button secundary (click)="nuevaRonda()" class="boton">New Game</button>
+    }
+    @case ("ABANDONADO") {
+      <a [routerLink]="['/']" secundary>Volver al home</a>
     }
   }
   

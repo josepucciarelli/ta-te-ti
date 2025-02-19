@@ -8,6 +8,7 @@ import { DetallePartidaComponent } from '../../components/detalle-partida/detall
 import { SalaService } from '../../services/sala.service';
 import { ModalFullscreenComponent } from "../../components/modal-fullscreen/modal-fullscreen.component";
 import { EstadoJuego } from '../../interfaces/sala';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-jugar',
@@ -20,7 +21,8 @@ export class JugarComponent implements OnInit {
 
   serverService = inject(ServerService);
   usuarioService = inject(UsuarioService);
-  salaService = inject(SalaService)
+  salaService = inject(SalaService);
+  location = inject(Location);
   esPrivada = input();
   id = input<string>();
   estadosConModal:EstadoJuego[] = ["ABANDONADO", "EMPATE", "ESPERANDO_COMPAÑERO", "VICTORIA_FINAL_P1", "VICTORIA_FINAL_P2", "VICTORIA_P1", "VICTORIA_P2"];
@@ -28,17 +30,21 @@ export class JugarComponent implements OnInit {
   estadoAnterior = signal<EstadoJuego>("ESPERANDO_COMPAÑERO")
   cambiarEstadoAnterior = effect(()=> {
     if(this.salaService.estado()){
-      setTimeout(()=> this.estadoAnterior.set(this.salaService.estado()),1000),
-      {allowSignalWrites:true}
-    }
-  });
+      this.estadoCambioHaceMucho = false;
+      setTimeout(()=>{
+        this.estadoAnterior.set(this.salaService.estado());
+        this.estadoCambioHaceMucho = true;
+      },300)}
+  },{allowSignalWrites:true});
   copiedLink = signal<boolean>(false);
+  estadoCambioHaceMucho = true;
 
   ngOnInit(): void {
+    this.location.replaceState("jugar");
     if(!this.esPrivada() && !this.id()){
       this.salaService.crearSala();
     } else if(this.id()) {
-      console.log("Intentando unirse a la sala",this.id())
+      //console.log("Intentando unirse a la sala",this.id())
       this.salaService.unirseASala(parseInt(this.id()!));
     } else {
       this.salaService.crearSala(true);
