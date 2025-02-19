@@ -16,6 +16,8 @@ $padding-consola: 20px;
   border-radius: $border-radius-base;
   outline: 20px solid colors.$primary;
   position: relative;
+  padding: 1rem 2rem;
+  overflow: hidden;
 }
 
 p{

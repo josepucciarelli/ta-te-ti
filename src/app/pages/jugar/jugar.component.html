@@ -1,5 +1,7 @@
-<app-detalle-partida/>
-<app-tablero/>
+<div id="container">
+  <app-detalle-partida/>
+  <app-tablero/>
+</div>
 <app-modal-fullscreen [show]="this.showModal()">
   @switch (estadoAnterior()) {
     @case ("ESPERANDO_COMPAÑERO") {
@@ -23,40 +25,31 @@
       <img secundary src="img/3-dots-scale-middle.svg">
     }
     @case ("VICTORIA_P1") {
-      <button secundary (click)="nuevaRonda()">Next Round</button>
+      <button secundary (click)="nuevaRonda()" class="boton">Next Round</button>
     }
     @case ("VICTORIA_P2") {
-      <button secundary (click)="nuevaRonda()">Next Round</button>
+      <button secundary (click)="nuevaRonda()" class="boton">Next Round</button>
     }
     @case ("VICTORIA_FINAL_P1") {
-      <button secundary (click)="nuevaRonda()">New Game</button>    
+      <button secundary (click)="nuevaRonda()" class="boton">New Game</button>    
     }
     @case ("VICTORIA_FINAL_P2") {
-      <button secundary (click)="nuevaRonda()">New Game</button>
+      <button secundary (click)="nuevaRonda()" class="boton">New Game</button>
     }
   }
   
   @if(!salaService.publica() && this.estadoAnterior() === "ESPERANDO_COMPAÑERO"){
-    <div foot>
-      <p>Copiá el link para invitar a un amigo</p>
-      <button id="boton-copiar">
-        <img (click)="copyLink()" src="img/copy.svg" alt="Copiar link">
-      </button>
-      @if(copiedLink()){
-        <span>✓</span>
-      }
+    <div foot id="foot">
+      <p>Copiá el link para invitar a un amigo
+        <button id="boton-copiar">
+          <img (click)="copyLink()" src="img/copy.svg" alt="Copiar link">
+        </button>
+        @if(copiedLink()){
+          <span>✓</span>
+        }
+      </p>
     </div>
   }
 
 </app-modal-fullscreen>
 
-
-
-@if (salaService.estado() === "VICTORIA_P1" || 
-    salaService.estado() === "VICTORIA_P2" ||
-    salaService.estado() === "EMPATE" ||
-    salaService.estado() === "VICTORIA_FINAL_P1" ||
-    salaService.estado() === "VICTORIA_FINAL_P2"
-  ){
-  <button (click)="nuevaRonda()">Proxima Ronda</button>
-}
