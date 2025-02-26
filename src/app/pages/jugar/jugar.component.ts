@@ -9,6 +9,7 @@ import { SalaService } from '../../services/sala.service';
 import { ModalFullscreenComponent } from "../../components/modal-fullscreen/modal-fullscreen.component";
 import { EstadoJuego } from '../../interfaces/sala';
 import { Location } from '@angular/common';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-jugar',
@@ -56,7 +57,7 @@ export class JugarComponent implements OnInit {
   }
 
   copyLink(){
-    navigator.clipboard.writeText("localhost:4200/jugar/"+this.salaService.id());
+    navigator.clipboard.writeText(environment.CLIENT_URL+"/jugar/"+this.salaService.id());
     this.copiedLink.set(true);
     setTimeout(()=> this.copiedLink.set(false),2000);
   }
