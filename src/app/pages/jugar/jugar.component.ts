@@ -4,13 +4,14 @@ import { Location } from '@angular/common';
 import { TableroComponent } from '../../components/tablero/tablero.component';
 import { DetallePartidaComponent } from '../../components/detalle-partida/detalle-partida.component';
 import { ModalFullscreenComponent } from "../../components/modal-fullscreen/modal-fullscreen.component";
+import { ChatComponent } from '../../components/chat/chat.component';
 import { SalaService } from '../../services/sala.service';
 import { EstadoJuego } from '../../interfaces/sala';
 import { environment } from '../../../environments/environment';
 
 @Component({
     selector: 'app-jugar',
-    imports: [RouterModule, TableroComponent, DetallePartidaComponent, ModalFullscreenComponent],
+    imports: [RouterModule, TableroComponent, DetallePartidaComponent, ModalFullscreenComponent, ChatComponent],
     templateUrl: './jugar.component.html',
     styleUrl: './jugar.component.scss'
 })

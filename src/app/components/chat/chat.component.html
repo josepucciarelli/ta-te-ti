@@ -1,0 +1,52 @@
+<div class="pie">
+  @if (salaService.avisoChat(); as aviso) {
+    <button class="aviso" (click)="alternar()" animate.enter="aviso-entra" animate.leave="aviso-sale">
+      <strong>{{ aviso.nombre }}:</strong> {{ aviso.texto }}
+    </button>
+  }
+  <button class="boton-chat" (click)="alternar()" [attr.aria-expanded]="salaService.chatAbierto()" aria-controls="panel-chat">
+    💬 Chat
+    @if (salaService.noLeidos()) {
+      <span class="badge" aria-label="mensajes sin leer">{{ salaService.noLeidos() }}</span>
+    }
+  </button>
+</div>
+
+@if (salaService.chatAbierto()) {
+  <section id="panel-chat" class="panel" animate.enter="panel-entra" animate.leave="panel-sale" aria-label="Chat de la sala">
+    <header>
+      <span>Chat</span>
+      <button class="cerrar" (click)="salaService.cerrarChat()" aria-label="Cerrar chat">✕</button>
+    </header>
+
+    <ol class="mensajes" #lista aria-live="polite">
+      @for (m of salaService.mensajes(); track m.id) {
+        @if (m.autor === 'sistema') {
+          <li class="sistema">{{ m.texto }}</li>
+        } @else {
+          <li class="mensaje" [class.mio]="m.autor === salaService.numeroDeJugador()">
+            <span class="nombre">{{ m.nombre }}</span>
+            <p [class.solo-emoji]="esSoloEmoji(m.texto)">{{ m.texto }}</p>
+          </li>
+        }
+      } @empty {
+        <li class="sistema vacio">Todavía no hay mensajes. ¡Saludá! 👋</li>
+      }
+    </ol>
+
+    <div class="reacciones">
+      @for (r of reacciones; track r) {
+        <button type="button" (click)="enviar(r)" [disabled]="enviando()">{{ r }}</button>
+      }
+    </div>
+
+    <form (submit)="enviarFormulario($event)">
+      <input #campo type="text" maxlength="120" autocomplete="off" placeholder="Escribí un mensaje..."
+        aria-label="Mensaje" [value]="borrador()" (input)="borrador.set(campo.value)">
+      <button type="submit" [disabled]="!borrador().trim() || enviando()" aria-label="Enviar">➤</button>
+    </form>
+    @if (error(); as e) {
+      <p class="error" role="alert">{{ e }}</p>
+    }
+  </section>
+}

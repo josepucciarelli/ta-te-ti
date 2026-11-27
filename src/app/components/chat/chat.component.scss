@@ -1,0 +1,201 @@
+@use "../../../../public/colors.scss";
+
+// Barra inferior con el botón de chat
+.pie {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.boton-chat {
+  position: relative;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid colors.$primary;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  &:hover { background: rgb(141 73 37 / 0.08); }
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: colors.$accent-2;
+  color: white;
+  font-size: 0.7rem;
+  line-height: 18px;
+}
+
+// Burbuja con el último mensaje del rival
+.aviso {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  max-width: min(260px, 90%);
+  padding: 0.45rem 0.7rem;
+  border: none;
+  border-radius: 12px 12px 2px 12px;
+  background: colors.$primary;
+  color: colors.$background;
+  font-size: 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  cursor: pointer;
+  z-index: 4;
+  strong { color: inherit; }
+}
+
+// Panel del chat: cubre la pantalla de juego
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: colors.$background;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid colors.$primary;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.cerrar {
+  width: 32px;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  &:hover { background: rgb(141 73 37 / 0.1); }
+}
+
+.mensajes {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem 0.1rem;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mensaje {
+  max-width: 80%;
+  align-self: flex-start;
+  p {
+    margin: 0.1rem 0 0;
+    padding: 0.4rem 0.65rem;
+    border-radius: 2px 12px 12px 12px;
+    background: rgb(141 73 37 / 0.12);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  &.mio {
+    align-self: flex-end;
+    text-align: end;
+    p {
+      border-radius: 12px 2px 12px 12px;
+      background: colors.$primary;
+      color: colors.$background;
+    }
+  }
+  .solo-emoji {
+    padding: 0;
+    background: none !important;
+    font-size: 2rem;
+  }
+}
+
+.nombre {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.sistema {
+  align-self: center;
+  font-size: 0.72rem;
+  font-style: italic;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.reacciones {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  button {
+    flex: none;
+    padding: 0.25rem 0.6rem;
+    border: 1.5px solid colors.$primary;
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: rgb(141 73 37 / 0.1); }
+  }
+}
+
+form {
+  display: flex;
+  gap: 0.4rem;
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.7rem;
+    border: 2px solid colors.$primary;
+    border-radius: 999px;
+    background: white;
+    font-size: 16px; // evita el zoom automático de iOS
+    &:focus { outline: 3px solid rgb(228 72 72 / 0.35); }
+  }
+  button {
+    flex: none;
+    width: 42px;
+    border: none;
+    border-radius: 50%;
+    background: colors.$primary;
+    color: colors.$background;
+    font-size: 1rem;
+    cursor: pointer;
+    &:disabled { opacity: 0.4; cursor: default; }
+  }
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  color: colors.$accent-2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+// Animaciones
+.panel-entra { animation: panel 0.25s ease-out; }
+.panel-sale { animation: panel 0.2s ease-in reverse forwards; }
+.aviso-entra { animation: aviso 0.25s ease-out; }
+.aviso-sale { animation: aviso 0.2s ease-in reverse forwards; }
+
+@keyframes panel { from { opacity: 0; translate: 0 24px; } }
+@keyframes aviso { from { opacity: 0; translate: 0 8px; scale: 0.95; } }
