@@ -1,27 +1,30 @@
-<section class="flex-apart">
-  <div class="jugador-container">
-    <span class="corazon-container">
-      @for(vida of vidasP1(); track $index){❤️}
-    </span>
-    <span class="marca-jugador" [ngClass]="{activo: salaService.estado() === 'TURNO_P1'}">X</span>
-    <p class="italic">{{salaService.jugador1().nombre}}</p>   
+<section>
+  <div class="jugador" [class.activo]="salaService.estado() === 'TURNO_P1'" [class.yo]="salaService.numeroDeJugador() === 1">
+    <span class="marca">X</span>
+    <div class="info">
+      <p class="nombre">{{ salaService.jugador1().nombre || "..." }}</p>
+      <span class="vidas" [attr.aria-label]="salaService.jugador1().vidas + ' vidas'">
+        @for (vida of vidasP1(); track $index) {♥}
+      </span>
+    </div>
   </div>
-  <div class="jugador-container">
-    <span class="marca-jugador"  [ngClass]="{activo: salaService.estado() === 'TURNO_P2'}">O</span>
-    @if (!salaService.jugador2().nombre) {
-      <span class="corazon-container">
-        ♥♥♥
+  <span class="vs">VS</span>
+  <div class="jugador derecha" [class.activo]="salaService.estado() === 'TURNO_P2'" [class.yo]="salaService.numeroDeJugador() === 2">
+    <span class="marca">O</span>
+    <div class="info">
+      <p class="nombre">{{ salaService.jugador2().nombre || "..." }}</p>
+      <span class="vidas" [attr.aria-label]="salaService.jugador2().vidas + ' vidas'">
+        @if (salaService.jugador2().nombre) {
+          @for (vida of vidasP2(); track $index) {♥}
+        } @else {
+          <span class="vacio">♥♥♥</span>
+        }
       </span>
-    }
-    @else {
-      <span class="corazon-container">
-      @for(vida of vidasP2(); track $index){❤️}
-      </span>
-    }
-    <p class="italic">{{salaService.jugador2().nombre || "..."}}</p>
+    </div>
   </div>
 </section>
-@if (salaService.estado() === 'TURNO_P1' || salaService.estado() === 'TURNO_P2') {
-
-  <p class="turno">Turno de {{salaService.estado() === 'TURNO_P1' ? salaService.jugador1().nombre : salaService.jugador2().nombre}}</p>
-}
+<p class="turno" [class.mio]="esMiTurno()">
+  @if (salaService.estado() === 'TURNO_P1' || salaService.estado() === 'TURNO_P2') {
+    {{ esMiTurno() ? "¡Tu turno!" : "Turno de " + (salaService.estado() === 'TURNO_P1' ? salaService.jugador1().nombre : salaService.jugador2().nombre) }}
+  }
+</p>

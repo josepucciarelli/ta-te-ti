@@ -1,10 +1,18 @@
 <section class="flex-column">
   <h1 class="italic borde-animado">TA-TE-TI <span>ONLINE</span></h1>
-  <p>Hi <span>{{usuarioService.nombre()}}!</span></p>
+  <p class="saludo">Hola <span>{{usuarioService.nombre()}}!</span></p>
 
-  <div class="flex-column">
-    <button (click)="buscarSalaPublica()" class="boton">Jugar Online</button>
+  <div class="flex-column acciones">
+    <button (click)="buscarSalaPublica()" class="boton" [disabled]="!serverService.conectado() || buscando()">
+      {{ !serverService.conectado() ? "Conectando..." : buscando() ? "Buscando..." : "Jugar online" }}
+    </button>
     <a [routerLink]="['/jugar-privada']" class="boton">Crear sala privada</a>
     <a [routerLink]="['/cambiar-nombre']" class="boton">Cambiar nombre</a>
   </div>
+
+  @if (salaService.error(); as error) {
+    <p class="aviso error">{{ error }}</p>
+  } @else if (!serverService.conectado()) {
+    <p class="aviso">Despertando el servidor, puede tardar hasta un minuto...</p>
+  }
 </section>

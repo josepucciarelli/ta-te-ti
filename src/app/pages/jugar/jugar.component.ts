@@ -1,65 +1,61 @@
-import { Component, computed, effect, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ServerService } from '../../services/server.service';
-import { CrearSalaArgs } from '../../interfaces/crearSala';
-import { UsuarioService } from '../../services/usuario.service';
+import { Location } from '@angular/common';
 import { TableroComponent } from '../../components/tablero/tablero.component';
 import { DetallePartidaComponent } from '../../components/detalle-partida/detalle-partida.component';
-import { SalaService } from '../../services/sala.service';
 import { ModalFullscreenComponent } from "../../components/modal-fullscreen/modal-fullscreen.component";
+import { SalaService } from '../../services/sala.service';
 import { EstadoJuego } from '../../interfaces/sala';
-import { Location } from '@angular/common';
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-jugar',
-  standalone: true,
-  imports: [RouterModule, TableroComponent, DetallePartidaComponent, ModalFullscreenComponent],
-  templateUrl: './jugar.component.html',
-  styleUrl: './jugar.component.scss'
+    selector: 'app-jugar',
+    imports: [RouterModule, TableroComponent, DetallePartidaComponent, ModalFullscreenComponent],
+    templateUrl: './jugar.component.html',
+    styleUrl: './jugar.component.scss'
 })
-export class JugarComponent implements OnInit {
+export class JugarComponent implements OnInit, OnDestroy {
 
-  serverService = inject(ServerService);
-  usuarioService = inject(UsuarioService);
   salaService = inject(SalaService);
   location = inject(Location);
-  esPrivada = input();
+  esPrivada = input<boolean>();
   id = input<string>();
-  estadosConModal:EstadoJuego[] = ["ABANDONADO", "EMPATE", "ESPERANDO_COMPAÑERO", "VICTORIA_FINAL_P1", "VICTORIA_FINAL_P2", "VICTORIA_P1", "VICTORIA_P2"];
-  showModal = computed(()=> this.estadosConModal.includes(this.salaService.estado()));
-  estadoAnterior = signal<EstadoJuego>("ESPERANDO_COMPAÑERO")
-  cambiarEstadoAnterior = effect(()=> {
-    if(this.salaService.estado()){
-      this.estadoCambioHaceMucho = false;
-      setTimeout(()=>{
-        this.estadoAnterior.set(this.salaService.estado());
-        this.estadoCambioHaceMucho = true;
-      },300)}
-  },{allowSignalWrites:true});
+
+  estadosConModal: EstadoJuego[] = ["ABANDONADO", "EMPATE", "ESPERANDO_COMPAÑERO", "VICTORIA_FINAL_P1", "VICTORIA_FINAL_P2", "VICTORIA_P1", "VICTORIA_P2"];
+  showModal = computed(() => this.estadosConModal.includes(this.salaService.estado()));
+
+  /** Copia del estado con un pequeño retraso, para que el contenido del modal no cambie mientras se anima */
+  estadoAnterior = signal<EstadoJuego>("ESPERANDO_COMPAÑERO");
+  private timeoutEstado?: ReturnType<typeof setTimeout>;
+  cambiarEstadoAnterior = effect(() => {
+    const estado = this.salaService.estado();
+    clearTimeout(this.timeoutEstado);
+    this.timeoutEstado = setTimeout(() => this.estadoAnterior.set(estado), 300);
+  });
+
   copiedLink = signal<boolean>(false);
-  estadoCambioHaceMucho = true;
 
   ngOnInit(): void {
     this.location.replaceState("jugar");
-    if(!this.esPrivada() && !this.id()){
-      this.salaService.crearSala();
-    } else if(this.id()) {
-      //console.log("Intentando unirse a la sala",this.id())
-      this.salaService.unirseASala(parseInt(this.id()!));
+    if (this.id()) {
+      this.salaService.unirseASala(this.id()!);
     } else {
-      this.salaService.crearSala(true);
+      this.salaService.crearSala(!!this.esPrivada());
     }
   }
 
-  nuevaRonda(){
+  ngOnDestroy(): void {
+    clearTimeout(this.timeoutEstado);
+    this.salaService.salirDeSala();
+  }
+
+  nuevaRonda() {
     this.salaService.nuevaRonda();
   }
 
-  copyLink(){
-    navigator.clipboard.writeText(environment.CLIENT_URL+"/jugar/"+this.salaService.id());
+  copyLink() {
+    navigator.clipboard.writeText(environment.CLIENT_URL + "/jugar/" + this.salaService.id());
     this.copiedLink.set(true);
-    setTimeout(()=> this.copiedLink.set(false),2000);
+    setTimeout(() => this.copiedLink.set(false), 2000);
   }
-
 }

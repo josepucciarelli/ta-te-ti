@@ -1,59 +1,56 @@
-@use "./../../../../public/colors.scss";
+@use "../../../../public/colors.scss";
 
-$borde: 1px solid colors.$primary;
+$borde: 2px solid colors.$primary;
 
-section{
- display: grid;
- justify-content: center;
- grid-template-columns: 1fr 1fr 1fr;
- margin: 1rem;
+// El tablero siempre es cuadrado y entra en el espacio disponible (ancho y alto)
+:host {
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 
-button{
-  aspect-ratio: 1;
-  width: 100%;
-  border: unset;
-  background-color: unset;
-  font-size: 300%;
-  &:not(:disabled){
+section {
+  --lado: min(100cqw, 100cqh, 360px);
+  width: var(--lado);
+  height: var(--lado);
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+}
+
+button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: calc(var(--lado) / 5.5);
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.15s;
+
+  &:not(:disabled) {
     cursor: pointer;
+    &:hover { background-color: rgb(141 73 37 / 0.08); }
   }
-  &:nth-of-type(2),&:nth-of-type(8){
-    border-left: $borde;
-    border-right: $borde;
+  &:nth-child(-n + 6) { border-bottom: $borde; }
+  &:not(:nth-child(3n)) { border-right: $borde; }
+  &:focus-visible {
+    outline: 3px solid colors.$accent-2;
+    outline-offset: -3px;
   }
-  &:nth-of-type(4), &:nth-of-type(6){
-    border-top: $borde;
-    border-bottom: $borde;
-  }
-  &:nth-of-type(5){
-    border: $borde;
-  }
-
 }
 
-.local{
+.local {
   color: colors.$accent-2;
 }
 
-.ganador{
+.ganador {
   display: inline-block;
- animation: ganador 2s infinite;
+  animation: ganador 2s infinite;
 }
 
 @keyframes ganador {
-  0%{
-    scale: 1;
-  }
-  25%{
-    scale: 1.25;
-    rotate: 25deg;
-  }
-  50%{
-    scale: 1;
-  }
-  75%{
-    scale: 1.25;
-    rotate: -25deg;
-  }
+  25% { scale: 1.2; rotate: 20deg; }
+  50% { scale: 1; rotate: 0deg; }
+  75% { scale: 1.2; rotate: -20deg; }
 }

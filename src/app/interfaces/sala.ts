@@ -13,7 +13,7 @@ export type EstadoJuego = "ESPERANDO_COMPAÑERO" |
 export interface SalaBackend {
   publica : boolean,
   jugadores : [Jugador,Jugador],
-  id : number
+  id : string
   estado: EstadoJuego,
   tablero:Tablero,
   posicionGanadora?: PosicionGanadora | undefined

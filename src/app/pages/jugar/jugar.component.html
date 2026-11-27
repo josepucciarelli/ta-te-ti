@@ -2,22 +2,25 @@
   <app-detalle-partida/>
   <app-tablero/>
 </div>
-<app-modal-fullscreen [show]="this.showModal()">
+<app-modal-fullscreen [show]="showModal()">
   @switch (estadoAnterior()) {
     @case ("ESPERANDO_COMPAÑERO") {
-      <h2 primary>Waiting Partner</h2>
+      <h2 primary>Esperando rival</h2>
     }
     @case ("VICTORIA_P1") {
-      <h2 primary>{{salaService.jugador1().nombre}} Win</h2>
+      <h2 primary>{{salaService.jugador1().nombre}} ganó la ronda</h2>
     }
     @case ("VICTORIA_P2") {
-      <h2 primary>{{salaService.jugador2().nombre}} Win</h2>
+      <h2 primary>{{salaService.jugador2().nombre}} ganó la ronda</h2>
     }
     @case ("VICTORIA_FINAL_P1") {
-      <h2 primary>{{salaService.jugador1().nombre}} Win all rounds</h2>
+      <h2 primary>¡{{salaService.jugador1().nombre}} ganó la partida!</h2>
     }
     @case ("VICTORIA_FINAL_P2") {
-      <h2 primary>{{salaService.jugador2().nombre}} Win all rounds</h2>
+      <h2 primary>¡{{salaService.jugador2().nombre}} ganó la partida!</h2>
+    }
+    @case ("EMPATE") {
+      <h2 primary>Empate</h2>
     }
     @case ("ABANDONADO") {
       <h2 primary>El otro jugador abandonó</h2>
@@ -25,30 +28,33 @@
   }
   @switch (estadoAnterior()) {
     @case ("ESPERANDO_COMPAÑERO") {
-      <img secundary src="img/3-dots-scale-middle.svg">
+      <img secundary src="img/3-dots-scale-middle.svg" alt="Esperando">
     }
     @case ("VICTORIA_P1") {
-      <button secundary (click)="nuevaRonda()" class="boton">Next Round</button>
+      <button secundary (click)="nuevaRonda()" class="boton">Siguiente ronda</button>
     }
     @case ("VICTORIA_P2") {
-      <button secundary (click)="nuevaRonda()" class="boton">Next Round</button>
+      <button secundary (click)="nuevaRonda()" class="boton">Siguiente ronda</button>
+    }
+    @case ("EMPATE") {
+      <button secundary (click)="nuevaRonda()" class="boton">Siguiente ronda</button>
     }
     @case ("VICTORIA_FINAL_P1") {
-      <button secundary (click)="nuevaRonda()" class="boton">New Game</button>    
+      <button secundary (click)="nuevaRonda()" class="boton">Nueva partida</button>
     }
     @case ("VICTORIA_FINAL_P2") {
-      <button secundary (click)="nuevaRonda()" class="boton">New Game</button>
+      <button secundary (click)="nuevaRonda()" class="boton">Nueva partida</button>
     }
     @case ("ABANDONADO") {
-      <a [routerLink]="['/']" secundary>Volver al home</a>
+      <a [routerLink]="['/']" secundary class="boton">Volver al inicio</a>
     }
   }
-  
-  @if(!salaService.publica() && this.estadoAnterior() === "ESPERANDO_COMPAÑERO"){
+
+  @if(salaService.publica() === false && estadoAnterior() === "ESPERANDO_COMPAÑERO"){
     <div foot id="foot">
       <p>Copiá el link para invitar a un amigo
-        <button id="boton-copiar">
-          <img (click)="copyLink()" src="img/copy.svg" alt="Copiar link">
+        <button id="boton-copiar" (click)="copyLink()">
+          <img src="img/copy.svg" alt="Copiar link">
         </button>
         @if(copiedLink()){
           <span>✓</span>
@@ -56,6 +62,4 @@
       </p>
     </div>
   }
-
 </app-modal-fullscreen>
-

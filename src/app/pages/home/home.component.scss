@@ -1,59 +1,68 @@
-@use "./../../../../public/colors.scss";
+@use "../../../../public/colors.scss";
 
-a{
-  display: block;
-}
-
-section{
+section {
+  flex: 1;
   align-items: center;
   justify-content: space-evenly;
-  height: 100%;
-  span{
-    font-weight: bold;
-    font-size: x-large;
-  }
-}
-
-h1{
-  position: relative;
-  font-size: 3rem;
+  gap: 1rem;
   text-align: center;
-  span{
-    font-size: small;
+}
+
+h1 {
+  position: relative;
+  font-size: clamp(2rem, 10vw, 2.9rem);
+  span {
     position: absolute;
-    bottom: -16px;
-    right: 46px;
+    right: 0.9em;
+    bottom: 0.45em;
+    font-size: 0.75rem;
   }
 }
 
-div{
-  gap: 5px;
+.saludo {
+  margin: 0;
+  font-size: 1.05rem;
+  span {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
 }
 
-$ancho-borde-animado: 300px;
-$alto-borde-animado: 80px;
-
-.borde-animado{
-  height:$alto-borde-animado;
-  width: $ancho-borde-animado;
-  line-height: $alto-borde-animado;
-  background: 
-    linear-gradient(90deg, colors.$primary 50%, transparent 50%),
-    linear-gradient(90deg, colors.$primary 50%, transparent 50%),
-    linear-gradient(0deg, colors.$primary 50%, transparent 50%),
-    linear-gradient(0deg, colors.$primary 50%, transparent 50%);
-  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  background-size: 15px 4px, 15px 4px, 4px 15px, 4px 15px;
-  background-position: 0px 0px, $ancho-borde-animado $alto-borde-animado, 0px $alto-borde-animado, $ancho-borde-animado 0px;
-  padding: 10px;
-  animation: borde-animado 1s infinite steps(2,jump-both);
+.acciones {
+  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
 }
 
-@keyframes borde-animado {
-  0% {
-    background-position: 0px 0px, 300px calc($alto-borde-animado + 16px), 0px 150px, calc($ancho-borde-animado + 16px) 0px;
+.aviso {
+  margin: 0;
+  font-size: 0.8rem;
+  max-width: 260px;
+}
+
+.error {
+  color: colors.$accent-2;
+  font-weight: 700;
+}
+
+// Borde punteado animado (se adapta al tamaño del título)
+.borde-animado {
+  $paso: 15px;
+  padding: 0.35em 0.6em 0.75em;
+  background:
+    linear-gradient(90deg, colors.$primary 50%, transparent 0) repeat-x top / $paso 4px,
+    linear-gradient(90deg, colors.$primary 50%, transparent 0) repeat-x bottom / $paso 4px,
+    linear-gradient(0deg, colors.$primary 50%, transparent 0) repeat-y left / 4px $paso,
+    linear-gradient(0deg, colors.$primary 50%, transparent 0) repeat-y right / 4px $paso;
+  animation: hormigas 0.6s infinite linear;
+}
+
+@keyframes hormigas {
+  to {
+    background-position: 15px top, -15px bottom, left -15px, right 15px;
   }
-  100% {
-    background-position: 300px 0px, 0px calc($alto-borde-animado + 16px), 0px 0px, calc($ancho-borde-animado + 16px) 150px;
-  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .borde-animado { animation: none; }
 }

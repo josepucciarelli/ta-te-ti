@@ -1,26 +1,19 @@
-<div id="container" class="flex-column">
-  <div id="botones-container" class="flex-apart">
-    <div id="d-pad-container">
-      <div></div>
-      <div></div>
-    </div>
-    <div id="x-o-container">
-      <div id="x-o-borde-container" class="flex-apart">
-        <div class="boton-redondo"><span>X</span></div>
-        <div class="boton-redondo"><span>O</span></div>
-      </div>
-    </div>
+<div id="botonera" aria-hidden="true">
+  <div id="d-pad">
+    <span></span>
+    <span></span>
   </div>
-  <div id="botones-start-container">
+  <div id="botones-xo">
+    <div class="boton-redondo"><span>O</span></div>
+    <div class="boton-redondo"><span>X</span></div>
+  </div>
+  <div id="botones-start">
     <div class="boton-alargado"><span>SELECT</span></div>
     <div class="boton-alargado"><span>START</span></div>
   </div>
-  <div id="parlante-container">
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
+  <div id="parlante">
+    @for (linea of [1,2,3,4,5,6]; track linea) {
+      <span></span>
+    }
   </div>
 </div>

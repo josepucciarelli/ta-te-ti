@@ -1,56 +1,65 @@
-@use "./../../public/colors.scss";
+@use "sass:color";
+@use "../../public/colors.scss";
 
-$border-radius-base: 20px;
-$padding-consola: 20px;
-
-#container{
-  background-color: colors.$accent-1;
-  max-width: 500px;
-  border-radius: 40px;
-  padding: calc( $border-radius-base + $padding-consola);
+:host {
+  display: contents;
 }
 
-#pantalla{
-  height: 500px;
-  background-color: colors.$background;
-  border-radius: $border-radius-base;
-  outline: 20px solid colors.$primary;
+// Cuerpo de la consola
+#consola {
+  --padding: clamp(14px, 4.5vw, 28px);
+  width: min(100vw, 430px);
+  height: min(100svh, 880px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding);
+  padding: var(--padding);
+  padding-bottom: max(var(--padding), env(safe-area-inset-bottom));
+  background: linear-gradient(160deg, color.adjust(colors.$accent-1, $lightness: 4%), colors.$accent-1 60%, color.adjust(colors.$accent-1, $lightness: -6%));
+  border-radius: 28px 28px 64px 28px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.25),
+    inset 0 -4px 0 rgb(0 0 0 / 0.15),
+    0 30px 60px rgb(0 0 0 / 0.45);
+}
+
+// Pantalla
+#pantalla {
   position: relative;
-  padding: 1rem 2rem;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.75rem, 3.5vw, 1.25rem);
+  background-color: colors.$background;
+  border: clamp(10px, 3vw, 16px) solid colors.$primary;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.08), inset 0 6px 16px rgb(0 0 0 / 0.12);
   overflow: hidden;
-}
 
-p{
-  margin-top: 26px;
-  font-weight: bold;
-}
-
-@media(width <= 600px){
-  body{
-    margin: 0;
-  }
-
-  #container{
-    max-width: 100%;
+  > :not(router-outlet) {
+    flex: 1;
+    min-height: 0;
   }
 }
 
-@media(height <= 900px){
-  body{
-    margin: 0;
-  }
+app-botonera {
+  flex: none;
+}
 
-  app-botonera{
-    display: none;
-  }
-
-  #container{
+// Celulares: la consola ocupa toda la pantalla
+@media (max-width: 480px) {
+  #consola {
+    width: 100vw;
     height: 100svh;
-    box-sizing: border-box;
     border-radius: 0;
+    box-shadow: none;
   }
+}
 
-  #pantalla{
-    height: calc( 100svh - ($padding-consola * 2) - ($border-radius-base + $padding-consola) *2);
+// Pantallas bajas: se ocultan los botones decorativos para darle lugar al juego
+@media (max-height: 680px) {
+  app-botonera {
+    display: none;
   }
 }

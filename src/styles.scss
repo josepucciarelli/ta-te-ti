@@ -1,52 +1,94 @@
 @use "../public/colors.scss";
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
-* {
-  font-family: "JetBrains Mono", monospace;
-  color: colors.$primary;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-h1, h2, h3, h4, h5, h6{
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 30%, #4a2e20 0%, colors.$page 70%);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: colors.$primary;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
-a{
-  text-decoration: none;
+h2 {
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
 }
 
-.flex-apart{
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.flex-apart {
   display: flex;
   justify-content: space-between;
 }
 
-.flex-column{
+.flex-column {
   display: flex;
   flex-direction: column;
 }
 
-.italic{
+.italic {
   font-style: italic;
 }
 
-.boton{
+.boton {
+  display: block;
+  width: min(100%, 240px);
   background-color: transparent;
-  border-radius: 20px;
-  border: 1px solid colors.$primary;
-  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid colors.$primary;
+  padding: 0.6rem 1rem;
   cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  min-width: 200px;
   text-align: center;
-  &:hover {
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+
+  &:hover:not(:disabled) {
     background-color: colors.$primary;
     color: colors.$background;
   }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  &:focus-visible {
+    outline: 3px solid colors.$accent-2;
+    outline-offset: 2px;
+  }
 }
 
-@media(width <= 600px){
-  body{
-    margin: 0;
-  }
+// Las páginas ocupan todo el alto de la pantalla de la consola
+app-home, app-jugar, app-cambiar-nombre {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
 }

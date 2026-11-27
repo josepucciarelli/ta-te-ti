@@ -1,15 +1,14 @@
-@if(show()){
-  <div id="fondo" @fadeInOut></div>
-  <div id="container" @animateChildren>
-    <div @inOutAnimation>
+@if (show()) {
+  <div id="fondo" animate.enter="fondo-entra" animate.leave="fondo-sale"></div>
+  <div id="container" animate.enter="contenido-entra" animate.leave="contenido-sale">
+    <div class="fila">
       <ng-content select="[primary]"></ng-content>
     </div>
-    <div @inOutAnimation2>
+    <div class="fila">
       <ng-content select="[secundary]"></ng-content>
     </div>
-    <div @inOutAnimation3 id="foot">
+    <div class="fila" id="foot">
       <ng-content select="[foot]"></ng-content>
     </div>
   </div>
 }
-

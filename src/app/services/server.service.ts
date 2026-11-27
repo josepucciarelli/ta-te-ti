@@ -1,11 +1,7 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { io } from 'socket.io-client';
-import { UsuarioService } from './usuario.service';
-import { CrearSalaArgs } from '../interfaces/crearSala';
-import { UnirseASalaCrearSalaArgs } from '../interfaces/unirseASala';
-import { SalaBackend } from '../interfaces/sala';
-import { SalaService } from './sala.service';
 import { Subject } from 'rxjs';
+import { SalaBackend } from '../interfaces/sala';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -13,18 +9,17 @@ import { environment } from '../../environments/environment';
 })
 export class ServerService {
 
-  server = io(environment.SERVER_URL,{autoConnect:false});
-  usuarioService = inject(UsuarioService);
+  server = io(environment.SERVER_URL, { autoConnect: false });
+
+  /** true cuando el socket está conectado al backend */
+  conectado = signal<boolean>(false);
 
   actualizacionDeSala$ = new Subject<SalaBackend>();
 
   constructor() {
-    this.server.on("connect", ()=> {
-      //console.log("Conectado al back")
-    });
-    this.server.on("sala",(args)=> {
-      this.actualizacionDeSala$.next(args)
-    })
+    this.server.on("connect", () => this.conectado.set(true));
+    this.server.on("disconnect", () => this.conectado.set(false));
+    this.server.on("sala", (sala: SalaBackend) => this.actualizacionDeSala$.next(sala));
     this.server.connect();
-   }
+  }
 }

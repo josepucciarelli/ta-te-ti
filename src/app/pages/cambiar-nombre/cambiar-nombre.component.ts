@@ -4,11 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 
 @Component({
-  selector: 'app-cambiar-nombre',
-  standalone: true,
-  imports: [FormsModule, RouterModule],
-  templateUrl: './cambiar-nombre.component.html',
-  styleUrl: './cambiar-nombre.component.scss'
+    selector: 'app-cambiar-nombre',
+    imports: [FormsModule, RouterModule],
+    templateUrl: './cambiar-nombre.component.html',
+    styleUrl: './cambiar-nombre.component.scss'
 })
 export class CambiarNombreComponent {
 
